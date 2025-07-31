@@ -100,11 +100,10 @@ Configure snmptrapd to write traps to a log file:
 OPTIONS="-Lf /var/log/snmptrapd.log -p /var/run/snmptrapd.pid"
 4. Monitor the Log File in Splunk
 On your Heavy Forwarder:
-# inputs.conf
+/opt/splunk/etc/syatem/local/inputs.conf
 [monitor:///var/log/snmptrapd.log]
 index = network
 sourcetype = snmp:trap
-
 Method 2: Splunk SNMP Modular Input App
 Use the SNMP Modular Input for polling SNMP data directly.
 Features:
