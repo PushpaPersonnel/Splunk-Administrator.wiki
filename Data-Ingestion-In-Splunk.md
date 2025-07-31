@@ -82,3 +82,37 @@ Snow Add On:-
 - Navigate to Inputs > Create New Input.
 4.	- Choose the SNOW table (e.g., incident, cmdb_ci, change_request).
 5.	- Set polling interval and filters (e.g., only open incidents).
+
+SNMP:-
+useful for monitoring network devices, infrastructure health, and alerting on anomalies.
+Method 1: Using snmptrapd + File Monitoring
+This is a common and resilient approach:
+1. Install SNMP Tools
+On your Splunk Heavy Forwarder or a dedicated Linux box:
+sudo yum install net-snmp net-snmp-utils
+2. Configure snmptrapd
+Edit /etc/snmp/snmptrapd.conf:
+authCommunity log public
+Start the service:
+sudo systemctl start snmptrapd
+3. Log SNMP Traps to a File
+Configure snmptrapd to write traps to a log file:
+OPTIONS="-Lf /var/log/snmptrapd.log -p /var/run/snmptrapd.pid"
+4. Monitor the Log File in Splunk
+On your Heavy Forwarder:
+# inputs.conf
+[monitor:///var/log/snmptrapd.log]
+index = network
+sourcetype = snmp:trap
+
+Method 2: Splunk SNMP Modular Input App
+Use the SNMP Modular Input for polling SNMP data directly.
+Features:
+- Supports SNMP v1, v2c, and v3
+- Can poll OIDs or listen for traps
+- Custom MIB support
+Setup:
+- Install the app on your Heavy Forwarder.
+- Go to Settings > Data Inputs > SNMP.
+- Choose Trap Listener or Polling Mode.
+- Configure community string, port (usually 162), and sourcetype.
